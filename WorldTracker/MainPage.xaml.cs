@@ -1,24 +1,49 @@
-﻿namespace WorldTracker
+﻿using System.Text.Json;
+using WorldTracker.Models;
+
+namespace WorldTracker
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        private readonly HttpClient _http = new HttpClient();
 
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
+        private async void Download_Clicked(object sender, EventArgs e)
+        { 
+        string url = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            try
+            {
+                Spinner.IsRunning = true;
+                ResultLabel.Text = "Count Not download data.";
+                return;
+            
+        
+            string json = await response.Content.ReadAsStringAsync();
+            List<Country>? countries = JsonSerializer.Deserialize<List<Country>>(json);
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+                if (countries == null || countries.Count == 0)
+            {
+                ResultLabel.Text = "No countries found in the data.";
+                return
+            }
+
+                ResultLabel.Text = $"Loaded{countries.Count} countries. First {countries[0].Name.Common}";
+            }
+
+            catch (Exception)
+            {
+                ResultLabel.Text = "Something went wrong. Check your connection.";
+            }
+            finally
+            {
+                 Spinner.IsRunning = false;
+            }
+
         }
     }
 }
