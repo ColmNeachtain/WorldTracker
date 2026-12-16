@@ -8,11 +8,22 @@ namespace WorldTracker
     {
         private readonly CountryService _service = new CountryService();
         private readonly ObservableCollection<Country> _shown = new ObservableCollection<Country>();
+        private List<Country> _all = new List<Country>();
 
         public MainPage()
         {
             InitializeComponent();
             CountriesView.ItemsSource = _shown;
+
+
+            SortPicker.ItemsSource = new List<string>
+            {
+            "Name (A to Z)",
+            "Population (High to Low)",
+            "Area (Large to Small)",
+            "Name (Z to A)"
+            };
+            SortPicker.SelectedIndex = 0;
         }
 
         protected override async void OnAppearing()
@@ -27,21 +38,94 @@ namespace WorldTracker
         {
             await LoadAsync(true);
         }
+
+        private void Search_TextChanged(object? sender, TextChangedEventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void Region_Changed(object? sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void Sort_Changed(object? sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
         private async Task LoadAsync(bool forceRefresh)
         {
             Spinner.IsRunning = true;
             StatusLabel.Text = "Loading...";
 
-            List<Country> countries = await _service.GetCountriesAsync(forceRefresh);
+            _all = await _service.GetCountriesAsync(forceRefresh);
 
-            _shown.Clear();
-            foreach (Country country in countries.OrderBy(c => c.Name.Common))
-            {
-                _shown.Add(country);
-            }
+            FillRegions();
+            ApplyFilters();
 
             StatusLabel.Text = _service.StatusMessage;
             Spinner.IsRunning = false;
+        }
+
+        private void FillRegions()
+        {
+            string previous = RegionPicker.SelectedItem as string ?? "All regions";
+
+            List<string> regions = new List<string>();
+            foreach (Country country in _all)
+            {
+                if (country.Region != "" && !regions.Contains(country.Region))
+                    regions.Add(country.Region);
+            }
+
+            regions.Sort();
+            regions.Insert(0, "All regions");
+
+            RegionPicker.ItemsSource = regions;
+
+            int index = regions.IndexOf(previous);
+            RegionPicker.SelectedIndex = index >= 0 ? index : 0;
+        }
+        private void ApplyFilters()
+        {
+            string text = (SearchBox.Text ?? "").Trim();
+            string region = RegionPicker.SelectedItem as string ?? "All regions";
+
+            // 1. Keep only the countries that match the search and region
+            List<Country> matches = new List<Country>();
+            foreach (Country country in _all)
+            {
+                bool matchesText = text.Length == 0
+                    || country.Name.Common.Contains(text, StringComparison.OrdinalIgnoreCase);
+
+                bool matchesRegion = region == "All regions" || country.Region == region;
+
+                if (matchesText && matchesRegion)
+                    matches.Add(country);
+            }
+            // 2. Sort them
+            switch (SortPicker.SelectedIndex)
+            {
+                case 1:
+                    matches.Sort((a, b) => b.Population.CompareTo(a.Population));
+                    break;
+                case 2:
+                    matches.Sort((a, b) => b.Area.CompareTo(a.Area));
+                    break;
+                case 3:
+                    matches.Sort((a, b) => string.Compare(b.Name.Common, a.Name.Common, StringComparison.OrdinalIgnoreCase));
+                    break;
+                default:
+                    matches.Sort((a, b) => string.Compare(a.Name.Common, b.Name.Common, StringComparison.OrdinalIgnoreCase));
+                    break;
+
+            }
+            // 3. Show them
+            _shown.Clear();
+            foreach (Country country in matches)
+            {
+                _shown.Add(country);
+            }
         }
     }
 }
