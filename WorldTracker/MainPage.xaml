@@ -1,14 +1,37 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WorldTracker.Models"
              x:Class="WorldTracker.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
-        <Button Text="Download Countries" Clicked="Download_Clicked"/>
-            <ActivityIndicator x:Name="Spinner" IsRunning="False"/>
-        <Label x:Name="ResultLabel" Text="Press the button"/>
-        </VerticalStackLayout>
-    </ScrollView>
+    <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="10">
+
+        <Label Text="World Explorer" FontSize="28" FontAttributes="Bold" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10">
+            <Button Text="Refresh data" Clicked="Refresh_Clicked" />
+            <ActivityIndicator x:Name="Spinner" IsRunning="False" />
+            <Label x:Name="StatusLabel" VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="CountriesView" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Country">
+                    <Grid ColumnDefinitions="70,*" Padding="5" ColumnSpacing="10">
+                        <Image Source="{Binding FlagUrl}"
+                               IsVisible="{Binding HasFlag}"
+                               WidthRequest="60" HeightRequest="40"
+                               Aspect="AspectFit" />
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding Name.Common}" FontSize="18" FontAttributes="Bold" />
+                            <Label Text="{Binding CapitalText}" />
+                            <Label Text="{Binding Region}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
 
 </ContentPage>

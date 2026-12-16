@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+﻿using System.Collections.ObjectModel;
 using WorldTracker.Models;
 using WorldTracker.Services;
 
@@ -7,25 +7,41 @@ namespace WorldTracker
     public partial class MainPage : ContentPage
     {
         private readonly CountryService _service = new CountryService();
+        private readonly ObservableCollection<Country> _shown = new ObservableCollection<Country>();
 
         public MainPage()
         {
             InitializeComponent();
+            CountriesView.ItemsSource = _shown;
         }
 
-        private async void Download_Clicked(object? sender, EventArgs e)
+        protected override async void OnAppearing()
+        {
+            base.OnAppearing();
+
+            if (_shown.Count == 0)
+                await LoadAsync(false);
+        }
+
+        private async void Refresh_Clicked(object sender, EventArgs e)
+        {
+            await LoadAsync(true);
+        }
+        private async Task LoadAsync(bool forceRefresh)
         {
             Spinner.IsRunning = true;
-            ResultLabel.Text = "Loading...";
+            StatusLabel.Text = "Loading...";
 
-            List<Country> countries = await _service.GetCountriesAsync();
+            List<Country> countries = await _service.GetCountriesAsync(forceRefresh);
 
-            if (countries.Count == 0)
-                ResultLabel.Text = _service.StatusMessage;
-            else
-                ResultLabel.Text = $"Loaded {countries.Count} countries. {_service.StatusMessage}";
+            _shown.Clear();
+            foreach (Country country in countries.OrderBy(c => c.Name.Common))
+            {
+                _shown.Add(country);
+            }
 
-            Spinner.IsRunning = false; 
+            StatusLabel.Text = _service.StatusMessage;
+            Spinner.IsRunning = false;
         }
     }
 }
