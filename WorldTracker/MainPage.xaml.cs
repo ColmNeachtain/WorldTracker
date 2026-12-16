@@ -20,8 +20,14 @@ namespace WorldTracker
             {
                 Spinner.IsRunning = true;
                 ResultLabel.Text = "Count Not download data.";
-                return;
-            
+                
+                using var response = await _http.GetAsync(url);
+
+                if (response.IsSuccessStatusCode) 
+                {
+                    ResultLabel.Text = "Could not download the data";
+                    return;
+                }
         
             string json = await response.Content.ReadAsStringAsync();
             List<Country>? countries = JsonSerializer.Deserialize<List<Country>>(json);
@@ -29,7 +35,7 @@ namespace WorldTracker
                 if (countries == null || countries.Count == 0)
             {
                 ResultLabel.Text = "No countries found in the data.";
-                return
+                    return;
             }
 
                 ResultLabel.Text = $"Loaded{countries.Count} countries. First {countries[0].Name.Common}";

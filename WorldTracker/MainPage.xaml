@@ -6,7 +6,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="15">
         <Button Text="Download Countries" Clicked="Download_Clicked"/>
-        <ActivityIndicator x:Name="Spinner" IsRunning="Fasle"/>
+            <ActivityIndicator x:Name="Spinner" IsRunning="False"/>
         <Label x:Name="ResultLabel" Text="Press the button"/>
         </VerticalStackLayout>
     </ScrollView>
