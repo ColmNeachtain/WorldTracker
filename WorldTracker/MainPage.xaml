@@ -27,7 +27,8 @@
                 Title="Sort by"
                 SelectedIndexChanged="Sort_Changed" />
 
-        <CollectionView x:Name="CountriesView" Grid.Row="4" EmptyView="No countries found.">
+        <CollectionView x:Name="CountriesView" Grid.Row="4" EmptyView="No countries found."
+                        SelectionMode="Single" SelectionChanged="Country_Selected">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Country">
                     <Grid ColumnDefinitions="70,*" Padding="5" ColumnSpacing="10">

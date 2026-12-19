@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WorldTracker.Models"
+             x:Class="WorldTracker.CountryDetailPage"
+             x:DataType="models:Country"
+             Title="Country details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Image Source="{Binding FlagUrl}"
+                   IsVisible="{Binding HasFlag}"
+                   HeightRequest="150"
+                   Aspect="AspectFit" />
+
+            <Label Text="{Binding Name.Common}" FontSize="28" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="{Binding Name.Official}" HorizontalOptions="Center" />
+
+            <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}" FontSize="18" />
+            <Label Text="{Binding Region, StringFormat='Region: {0}'}" FontSize="18" />
+            <Label Text="{Binding Population, StringFormat='Population: {0:N0}'}" FontSize="18" />
+            <Label Text="{Binding Area, StringFormat='Area: {0:N0} km²'}" FontSize="18" />
+            <Label Text="{Binding LanguagesText, StringFormat='Languages: {0}'}" FontSize="18" />
+            <Label Text="{Binding CurrenciesText, StringFormat='Currencies: {0}'}" FontSize="18" />
+
+            <Label x:Name="MessageLabel" TextColor="Red" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -53,6 +53,20 @@ namespace WorldTracker
         {
             ApplyFilters();
         }
+
+        private async void Country_Selected(object? sender, SelectionChangedEventArgs e)
+        {
+            if (e.CurrentSelection.Count == 0)
+                return;
+
+            Country? country = e.CurrentSelection[0] as Country;
+            if (country == null)
+                return;
+
+            CountriesView.SelectedItem = null; //so the same country can be tapped again
+
+            await Shell.Current.GoToAsync($"detail?name={Uri.EscapeDataString(country.Name.Common)}");
+        }
         private async Task LoadAsync(bool forceRefresh)
         {
             Spinner.IsRunning = true;
