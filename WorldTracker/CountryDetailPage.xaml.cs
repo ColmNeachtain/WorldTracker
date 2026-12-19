@@ -7,6 +7,7 @@ namespace WorldTracker
     public partial class CountryDetailPage : ContentPage
     {
     private readonly CountryService _service = new CountryService();
+        private readonly FavouritesService _favourites = new FavouritesService();
 
     //Filled in automatically from the name value in the navigation query
     public string CountryName { get; set; } = "";
@@ -34,9 +35,29 @@ namespace WorldTracker
     if (found == null)
         {
             MessageLabel.Text = "Sorry, that country could not be found.";
+                FavouriteButton.IsVisible = false;
             return;
         }
         BindingContext = found;
+
+            bool isFavourite = await _favourites.IsFavouriteAsync(found.Name.Common);
+            ShowFavouriteState(isFavourite);
         }
+
+        private async void Favourite_Clicked(object? sender, EventArgs e)
+        {
+            Country? country = BindingContext as Country;
+            if (country == null)
+                return;
+
+            bool nowFavourite = await _favourites.ToggleAsync(country.Name.Common);
+            ShowFavouriteState(nowFavourite);
+        }
+
+        private void ShowFavouriteState(bool isFavourite)
+        {
+            FavouriteButton.Text = isFavourite ? "♥ Remove from favourites" : "♡ Add to favourites";
+        }
+           
     }
 }

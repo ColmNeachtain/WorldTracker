@@ -18,6 +18,9 @@
                    HorizontalOptions="Center" />
             <Label Text="{Binding Name.Official}" HorizontalOptions="Center" />
 
+            <Button x:Name="FavouriteButton" Text="♡ Add to favourites"
+                    Clicked="Favourite_Clicked" />
+
             <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}" FontSize="18" />
             <Label Text="{Binding Region, StringFormat='Region: {0}'}" FontSize="18" />
             <Label Text="{Binding Population, StringFormat='Population: {0:N0}'}" FontSize="18" />
