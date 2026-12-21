@@ -74,10 +74,16 @@
 	  <Compile Update="CountryDetailPage.xaml.cs">
 	    <DependentUpon>CountryDetailPage.xaml</DependentUpon>
 	  </Compile>
+	  <Compile Update="ComparePage.xaml.cs">
+	    <DependentUpon>ComparePage.xaml</DependentUpon>
+	  </Compile>
 	</ItemGroup>
 
 	<ItemGroup>
 	  <MauiXaml Update="CountryDetailPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="ComparePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>

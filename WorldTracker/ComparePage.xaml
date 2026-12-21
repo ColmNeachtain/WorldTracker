@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:WorldTracker.Models"
+             x:Class="WorldTracker.ComparePage"
+             Title="Compare countries">
+
+    <ScrollView>
+        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*"
+              Padding="15" ColumnSpacing="15" RowSpacing="12">
+
+            <Label x:Name="ResultLabel" Grid.Row="0" Grid.ColumnSpan="2"
+                   FontSize="16" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <VerticalStackLayout x:Name="LeftPanel" Grid.Row="1" Grid.Column="0"
+                                 Spacing="8" x:DataType="models:Country">
+                <Image Source="{Binding FlagUrl}" IsVisible="{Binding HasFlag}"
+                       HeightRequest="90" Aspect="AspectFit" />
+                <Label Text="{Binding Name.Common}" FontSize="22" FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}" />
+                <Label Text="{Binding Region, StringFormat='Region: {0}'}" />
+                <Label Text="{Binding Population, StringFormat='Population: {0:N0}'}" />
+                <Label Text="{Binding Area, StringFormat='Area: {0:N0} km²'}" />
+                <Label Text="{Binding LanguagesText, StringFormat='Languages: {0}'}" />
+                <Label Text="{Binding CurrenciesText, StringFormat='Currencies: {0}'}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="RightPanel" Grid.Row="1" Grid.Column="1"
+                                 Spacing="8" x:DataType="models:Country">
+                <Image Source="{Binding FlagUrl}" IsVisible="{Binding HasFlag}"
+                       HeightRequest="90" Aspect="AspectFit" />
+                <Label Text="{Binding Name.Common}" FontSize="22" FontAttributes="Bold"
+                       HorizontalOptions="Center" />
+                <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}" />
+                <Label Text="{Binding Region, StringFormat='Region: {0}'}" />
+                <Label Text="{Binding Population, StringFormat='Population: {0:N0}'}" />
+                <Label Text="{Binding Area, StringFormat='Area: {0:N0} km²'}" />
+                <Label Text="{Binding LanguagesText, StringFormat='Languages: {0}'}" />
+                <Label Text="{Binding CurrenciesText, StringFormat='Currencies: {0}'}" />
+            </VerticalStackLayout>
+
+        </Grid>
+    </ScrollView>
+</ContentPage>

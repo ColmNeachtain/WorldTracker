@@ -7,6 +7,7 @@
             InitializeComponent();
 
             Routing.RegisterRoute("detail", typeof(CountryDetailPage));
+            Routing.RegisterRoute("compare", typeof(ComparePage));
         }
     }
 }

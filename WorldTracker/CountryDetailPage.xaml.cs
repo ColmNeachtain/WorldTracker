@@ -36,6 +36,7 @@ namespace WorldTracker
         {
             MessageLabel.Text = "Sorry, that country could not be found.";
                 FavouriteButton.IsVisible = false;
+                CompareButton.IsVisible = false;
             return;
         }
         BindingContext = found;
@@ -52,6 +53,30 @@ namespace WorldTracker
 
             bool nowFavourite = await _favourites.ToggleAsync(country.Name.Common);
             ShowFavouriteState(nowFavourite);
+        }
+
+        private async void Compare_Clicked(object? sender, EventArgs e)
+        {
+            Country? country = BindingContext as Country;
+            if (country == null)
+                return;
+
+            if(CompareState.First == null)
+            {
+                CompareState.First = country;
+                MessageLabel.Text = country.Name.Common + "selected. Go back, open another country and tap Compare";
+                return;
+            }
+
+            if(CompareState.First.Name.Common == country.Name.Common)
+            {
+                MessageLabel.Text = "Pick a diffrent country to compare with.";
+                return;
+            }
+
+            //Second country: show the compare page
+            CompareState.Second = country;
+            await Shell.Current.GoToAsync("compare");
         }
 
         private void ShowFavouriteState(bool isFavourite)

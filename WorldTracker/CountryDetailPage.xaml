@@ -20,6 +20,8 @@
 
             <Button x:Name="FavouriteButton" Text="♡ Add to favourites"
                     Clicked="Favourite_Clicked" />
+            <Button x:Name="CompareButton" Text="Compare with another country"
+                    Clicked="Compare_Clicked" />
 
             <Label Text="{Binding CapitalText, StringFormat='Capital: {0}'}" FontSize="18" />
             <Label Text="{Binding Region, StringFormat='Region: {0}'}" FontSize="18" />
