@@ -7,8 +7,10 @@ namespace WorldTracker
     public partial class MainPage : ContentPage
     {
         private readonly CountryService _service = new CountryService();
+        private readonly FavouritesService _favourites = new FavouritesService();
         private readonly ObservableCollection<Country> _shown = new ObservableCollection<Country>();
         private List<Country> _all = new List<Country>();
+        private List<string> _favouriteNames = new List<string>();
 
         public MainPage()
         {
@@ -30,8 +32,12 @@ namespace WorldTracker
         {
             base.OnAppearing();
 
-            if (_shown.Count == 0)
+            _favouriteNames = await _favourites.LoadAsync();
+
+            if (_all.Count == 0)
                 await LoadAsync(false);
+            else
+                ApplyFilters();
         }
 
         private async void Refresh_Clicked(object sender, EventArgs e)
@@ -50,6 +56,11 @@ namespace WorldTracker
         }
 
         private void Sort_Changed(object? sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private void Favourites_Toggled(object? sender, ToggledEventArgs e)
         {
             ApplyFilters();
         }
@@ -104,6 +115,7 @@ namespace WorldTracker
         {
             string text = (SearchBox.Text ?? "").Trim();
             string region = RegionPicker.SelectedItem as string ?? "All regions";
+            bool favouritesOnly = FavouritesSwitch.IsToggled;
 
             // 1. Keep only the countries that match the search and region
             List<Country> matches = new List<Country>();
@@ -114,7 +126,9 @@ namespace WorldTracker
 
                 bool matchesRegion = region == "All regions" || country.Region == region;
 
-                if (matchesText && matchesRegion)
+                bool matchesFavourite = !favouritesOnly || _favouriteNames.Contains(country.Name.Common);
+
+                if (matchesText && matchesRegion && matchesFavourite)
                     matches.Add(country);
             }
             // 2. Sort them
