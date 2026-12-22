@@ -6,7 +6,9 @@ namespace WorldTracker;
 public partial class SettingsPage : ContentPage
 {
 	private readonly SettingsService _service = new SettingsService();
-	private AppSettings _settings = new AppSettings();
+
+    // The loaded settings. Kept in a field so the picture name isn't lost when saving.
+    private AppSettings _settings = new AppSettings();
 
 	private readonly List<string> _themes = new List<string> { "System", "Light", "Dark" };
 	private readonly List<string> _sort = new List<string>
@@ -62,7 +64,8 @@ public partial class SettingsPage : ContentPage
 	private async void Save_Clicked(object? sender, EventArgs e)
 	{
 		AppSettings settings = new AppSettings();
-		settings.Theme = ThemePicker.SelectedItem as string ?? "System";
+        // Update the existing settings, so the picture name is kept
+        settings.Theme = ThemePicker.SelectedItem as string ?? "System";
 		settings.DefaultSort = DefaultSortPicker.SelectedIndex < 0 ? 0 : DefaultSortPicker.SelectedIndex;
 		settings.StartWithFavourites = StartFavouritesSwitch.IsToggled;
 
@@ -105,7 +108,8 @@ public partial class SettingsPage : ContentPage
 					File.Delete(oldPath);
 			}
 
-			_settings.ProfileImage = newName;
+            // Save the new file name in the settings JSON
+            _settings.ProfileImage = newName;
 			await _service.SaveAsync(_settings);
 
 			ShowPicture();

@@ -9,6 +9,8 @@ namespace WorldTracker
         private readonly CountryService _service = new CountryService();
         private readonly FavouritesService _favourites = new FavouritesService();
         private readonly ObservableCollection<Country> _shown = new ObservableCollection<Country>();
+        
+        // _all holds every country; _shown is what the list on screen displays
         private List<Country> _all = new List<Country>();
         private List<string> _favouriteNames = new List<string>();
         private readonly SettingsService _settingsService = new SettingsService();
@@ -33,6 +35,7 @@ namespace WorldTracker
         {
             base.OnAppearing();
 
+            // Reload favourites each time, so changes from the detail page show up
             _favouriteNames = await _favourites.LoadAsync();
 
             if (_all.Count == 0)
@@ -59,6 +62,7 @@ namespace WorldTracker
             await LoadAsync(true);
         }
 
+        // Search, region, sort and favourites all call the same ApplyFilters method
         private void Search_TextChanged(object? sender, TextChangedEventArgs e)
         {
             ApplyFilters();
@@ -90,6 +94,7 @@ namespace WorldTracker
 
             CountriesView.SelectedItem = null; //so the same country can be tapped again
 
+            // Open the detail page and pass the country name in the address
             await Shell.Current.GoToAsync($"detail?name={Uri.EscapeDataString(country.Name.Common)}");
         }
         private async Task LoadAsync(bool forceRefresh)
@@ -106,6 +111,7 @@ namespace WorldTracker
             Spinner.IsRunning = false;
         }
 
+        // Builds the region drop-down from the data, with "All regions" first
         private void FillRegions()
         {
             string previous = RegionPicker.SelectedItem as string ?? "All regions";
