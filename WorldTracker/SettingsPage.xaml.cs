@@ -56,3 +56,4 @@ namespace WorldTracker;
 	}
 
 
+//all working on android up to now
