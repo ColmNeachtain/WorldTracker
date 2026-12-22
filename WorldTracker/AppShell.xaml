@@ -10,6 +10,9 @@
         <ShellContent Title="Countries"
                       ContentTemplate="{DataTemplate local:MainPage}"
                       Route="MainPage" />
+        <ShellContent Title="Quiz"
+                      ContentTemplate="{DataTemplate local:QuizPage}"
+                      Route="QuizPage" />
         <ShellContent Title="Settings"
                       ContentTemplate="{DataTemplate local:SettingsPage}"
                       Route="SettingsPage" />

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WorldTracker.QuizPage"
+             Title="Quiz">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Label Text="Geography Challenge" FontSize="28" FontAttributes="Bold" />
+            <Label x:Name="StatsLabel" FontSize="16" />
+
+            <Button x:Name="StartButton" Text="Start new quiz" Clicked="Start_Clicked" />
+
+            <Label x:Name="ProgressLabel" FontAttributes="Bold" />
+            <Label x:Name="QuestionLabel" FontSize="20" />
+
+            <Button x:Name="Option0" IsVisible="False" Clicked="Option_Clicked" />
+            <Button x:Name="Option1" IsVisible="False" Clicked="Option_Clicked" />
+            <Button x:Name="Option2" IsVisible="False" Clicked="Option_Clicked" />
+            <Button x:Name="Option3" IsVisible="False" Clicked="Option_Clicked" />
+
+            <Label x:Name="FeedbackLabel" FontSize="16" />
+            <Button x:Name="NextButton" Text="Next question" IsVisible="False"
+                    Clicked="Next_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
