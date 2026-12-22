@@ -6,9 +6,13 @@
     xmlns:local="clr-namespace:WorldTracker"
     Title="WorldTracker">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent Title="Countries"
+                      ContentTemplate="{DataTemplate local:MainPage}"
+                      Route="MainPage" />
+        <ShellContent Title="Settings"
+                      ContentTemplate="{DataTemplate local:SettingsPage}"
+                      Route="SettingsPage" />
+    </TabBar>
 
 </Shell>

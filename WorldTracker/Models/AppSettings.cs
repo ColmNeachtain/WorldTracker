@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace WorldTracker.Models
+﻿namespace WorldTracker.Models
 {
-    internal class AppSettings
+    //The users saved settings
+    public class AppSettings
     {
+        public string Theme { get; set; } = "System";
+        public int DefaultSort { get; set; } = 0;
+        public bool StartWithFavourites { get; set; } = false;
     }
 }

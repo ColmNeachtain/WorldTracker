@@ -11,6 +11,7 @@ namespace WorldTracker
         private readonly ObservableCollection<Country> _shown = new ObservableCollection<Country>();
         private List<Country> _all = new List<Country>();
         private List<string> _favouriteNames = new List<string>();
+        private readonly SettingsService _settingsService = new SettingsService();
 
         public MainPage()
         {
@@ -35,9 +36,22 @@ namespace WorldTracker
             _favouriteNames = await _favourites.LoadAsync();
 
             if (_all.Count == 0)
+            {
+                //First time th list opens : apply saved settings
+                AppSettings settings = await _settingsService.LoadAsync();
+                SettingsService.ApplyTheme(settings.Theme);
+
+                if (settings.DefaultSort >= 0 && settings.DefaultSort <= 3)
+                    SortPicker.SelectedIndex = settings.DefaultSort;
+
+                FavouritesSwitch.IsToggled = settings.StartWithFavourites;
+
                 await LoadAsync(false);
+            }
             else
+            {
                 ApplyFilters();
+            }
         }
 
         private async void Refresh_Clicked(object sender, EventArgs e)
