@@ -20,6 +20,9 @@ namespace WorldTracker
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+
+        Content.Opacity = 0;
+
         List<Country> countries = await _service.GetCountriesAsync();
 
         Country? found = null;
@@ -37,12 +40,14 @@ namespace WorldTracker
             MessageLabel.Text = "Sorry, that country could not be found.";
                 FavouriteButton.IsVisible = false;
                 CompareButton.IsVisible = false;
+                Content.Opacity = 1;
             return;
         }
         BindingContext = found;
 
             bool isFavourite = await _favourites.IsFavouriteAsync(found.Name.Common);
             ShowFavouriteState(isFavourite);
+            await Content.FadeTo(1, 600);
         }
 
         private async void Favourite_Clicked(object? sender, EventArgs e)

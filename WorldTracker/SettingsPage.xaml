@@ -21,6 +21,12 @@
             </HorizontalStackLayout>
 
             <Button Text="Save settings" Clicked="Save_Clicked" />
+
+            <Label Text="Profile picture" FontAttributes="Bold" />
+            <Image x:Name="PictureView" HeightRequest="120" WidthRequest="120"
+                   Aspect="AspectFill" HorizontalOptions="Start" />
+            <Button Text="Choose picture" Clicked="ChooseImage_Clicked" />
+
             <Label x:Name="StatusLabel" />
 
         </VerticalStackLayout>
